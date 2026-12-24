@@ -110,6 +110,7 @@ const gira=(el,bt,{attiva,inizio,sveglia})=>{const s={a:0,v:0,on:false,tocco:fal
  const via=()=>{if(!s.tocco){s.tocco=true;s.a=inizio()}if(s.gir){s.gir=s.g0=0}};
  el.addEventListener('pointerdown',e=>{if(!attiva()||e.button||e.target.closest('a,button'))return;x=e.clientX;tx=e.timeStamp;s.pr=true;s.v=0;s.x0=x});
  el.addEventListener('pointermove',e=>{el.classList.toggle('presa',attiva());if(!s.pr)return;if(!s.on){if(Math.abs(e.clientX-s.x0)<4)return;via();s.on=true;el.classList.add('tiene');bt.classList.add('fatto');try{el.setPointerCapture(e.pointerId)}catch{}}const d=-(e.clientX-x)/Math.min(innerWidth*.85,1100)*60,dt=Math.max(1,e.timeStamp-tx);s.a+=d;s.v=s.v*.6+d/dt*.4;x=e.clientX;tx=e.timeStamp;sveglia()});
+ el.addEventListener('dragstart',e=>e.preventDefault());
  const fine=e=>{if(!s.pr||e.type==='lostpointercapture'&&e.target!==el)return;s.pr=false;if(s.on){s.on=false;el.classList.remove('tiene');if(calm||e.timeStamp-tx>80)s.v=0;s.v=cl(s.v,-.09,.09);sveglia()}};for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,fine);
  bt.addEventListener('click',()=>{if(s.gir)return;via();s.v=0;s.gir=s.a||1e-6;sveglia()});bt.addEventListener('keydown',e=>{const d={ArrowLeft:2,ArrowRight:-2}[e.key];if(d){e.preventDefault();via();s.v=0;s.a+=d;sveglia()}});return s};
 const pel=pellicola(N,()=>go()),load=s=>{if(s===set)return;set=s;last=-1;pel.carica(i=>`${s}/${String(i).padStart(3,'0')}.webp`);gs=''};
