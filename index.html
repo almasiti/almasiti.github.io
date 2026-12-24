@@ -102,6 +102,7 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 <footer><svg viewBox="2 0 470 100" role="img" aria-label="ALMA"><use href="#logo"/></svg>
 <p>Le auto in questa pagina sono modelli 3D, modificati da noi, e non sono lavori di clienti.</p>
 <p>“<a href="https://sketchfab.com/3d-models/selva-hypercar-concept-by-max-hordin-2019-e426a6e57b364b3fa6c29775c72cac05">Selva Hypercar concept</a>” e “<a href="https://sketchfab.com/3d-models/4884caad75044dff9d8824b49d82ac18">6C Concept</a>” di Max Hordin, <a href="https://sketchfab.com/3d-models/45bf207099bb42118f53995f8d50ab5d">auto da corsa del 1929</a> di Paul (paul_sketch), “<a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>” di Khronos Group, “<a href="https://sketchfab.com/3d-models/2b734bf738dc405998c2074953965cc6">Roadjack Wagon</a>” di Bexxie, “<a href="https://sketchfab.com/3d-models/135b16b4f77249d8ad13185270f94251">Cicada</a>” di retrovalorem: tutti con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>.</p></footer>
+<script src="cine.js"></script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
@@ -122,12 +123,15 @@ const gira=(el,bt,{attiva,inizio,sveglia})=>{const s={a:0,v:0,on:false,tocco:fal
  el.addEventListener('dragstart',e=>e.preventDefault());
  const fine=e=>{if(!s.pr||e.type==='lostpointercapture'&&e.target!==el)return;s.pr=false;if(s.on){s.on=false;el.classList.remove('tiene');if(calm||e.timeStamp-tx>80)s.v=0;s.v=cl(s.v,-.09,.09);sveglia()}};for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,fine);
  bt.addEventListener('click',()=>{if(s.gir)return;via();s.v=0;s.gir=s.a||1e-6;sveglia()});bt.addEventListener('keydown',e=>{const d={ArrowLeft:2,ArrowRight:-2}[e.key];if(d){e.preventDefault();via();s.v=0;s.a+=d;sveglia()}});return s};
-const pel=pellicola(N,()=>go()),load=s=>{if(s===set)return;set=s;last=-1;pel.carica(i=>`${s}/${String(i).padStart(3,'0')}.webp`);gs=''};
+/* film: 337 fotogrammi video, oppure 85 immagini se il browser non sa aprire i video un fotogramma alla volta */
+const film_=(n,anello,nome,file)=>{let P=null,V=null,q='';const imm=()=>{V=null;P=pellicola(n,()=>go(),anello);P.carica(i=>`${q}/${file(i)}.webp`)};
+ return{carica(s){q=s;last=-1;if(P)return P.carica(i=>`${q}/${file(i)}.webp`);V=V||cine(anello?n*4:(n-1)*4+1,.25,{pronto:()=>go(),anello});V.carica({video:`${s}/${nome}`,senza:imm})},pronta:()=>(P||V)?.pronta()||false,vicino:t=>P?P.vicino(Math.round(t)%n):V?V.vicino(t):[-1,null]}};
+const pel=film_(N,false,'film',i=>String(i).padStart(3,'0')),load=s=>{if(s===set)return;set=s;pel.carica(s);gs=''};
 /* il giro si scarica solo quando la macchina e' scoperta. bersaglio = la vista del giro che corrisponde al fotogramma del film */
-let gs='';const pg=pellicola(60,()=>go(),true),bersaglio=()=>{const k=cl((fot(p)-37)/47),e=.35*k+.65*k*k*(3-2*k);return-15.6*(1-e)},giro=gira(film.firstElementChild,$('gira'),{attiva:()=>pg.pronta()&&fot(p)>=54,inizio:bersaglio,sveglia:()=>{dirty=true;go()}});
+let gs='';const pg=film_(60,true,'giro',i=>'g'+String(i).padStart(2,'0')),bersaglio=()=>{const k=cl((fot(p)-37)/47),e=.35*k+.65*k*k*(3-2*k);return-15.6*(1-e)},giro=gira(film.firstElementChild,$('gira'),{attiva:()=>pg.pronta()&&fot(p)>=54,inizio:bersaglio,sveglia:()=>{dirty=true;go()}});
 const fot=p=>p<.42?ss(.03,.42,p)*.35*ALZA+cl((p-.03)/.39)*.65*ALZA:ALZA+(N-1-ALZA)*cl((p-.46)/.34);
-const disegna=()=>{if(p>.4&&gs!==set){gs=set;pg.carica(i=>`${set}/g${String(i).padStart(2,'0')}.webp`)}let[n,m]=pel.vicino(Math.round(fot(p)));if(giro.tocco){if(fot(p)<N-1&&!giro.on&&!giro.gir){const b=bersaglio(),d=giro.a-b,o=d-60*Math.round(d/60);giro.v=0;giro.a=b+o*(moto?.88:1);if(Math.abs(o)<.5)giro.tocco=false}if(giro.tocco){const[j,w]=pg.vicino(((Math.round(giro.a)%60)+60)%60);if(w){n=1000+j;m=w}}}if(!m||(n===last&&!dirty))return;last=n;const cw=c.width,ch=c.height,w=m.width,h=m.height,x=Math.round((cw-w)/2);
- if(set==='v'){const y=Math.round(ch>h?ch-h:(ch-h)*.6);if(y>0)g.drawImage(m,0,0,w,3,x,0,w,y+2);g.drawImage(m,x,y)}else g.drawImage(m,x,Math.round((ch-h)*.6))};
+const disegna=()=>{if(p>.4&&gs!==set){gs=set;pg.carica(set)}let[n,m]=pel.vicino(fot(p));if(giro.tocco){if(fot(p)<N-1&&!giro.on&&!giro.gir){const b=bersaglio(),d=giro.a-b,o=d-60*Math.round(d/60);giro.v=0;giro.a=b+o*(moto?.88:1);if(Math.abs(o)<.5)giro.tocco=false}if(giro.tocco){const[j,w]=pg.vicino(((giro.a%60)+60)%60);if(w){n=9000+j;m=w}}}if(!m||(n===last&&!dirty))return;last=n;const cw=c.width,ch=c.height,iw=m.width,ih=m.height,w=set==='v'?720:1440,h=set==='v'?1280:810,x=Math.round((cw-w)/2);
+ if(set==='v'){const y=Math.round(ch>h?ch-h:(ch-h)*.6);if(y>0)g.drawImage(m,0,0,iw,3,x,0,w,y+2);g.drawImage(m,x,y,w,h)}else g.drawImage(m,x,Math.round((ch-h)*.6),w,h)};
 /* il foglio: stessi punti della A del logo, da "telo steso" a "telo tirato su" */
 const A=[62,0,78,0,81,40,92,76,118,100,88,100,77,88,70,72,67,54,57,77,38,93,12,100,-10,100,30,83,56,46,62,0];
 const foglio=k=>{const st=W<=760,S=st?Math.min(W*.62,H*.27)/128:Math.min(W*.27,H*.44)/128,cx=st?W*.05+10*S:W*.06+10*S,cy=st?H*.13:H*.24,to=A.map((v,i)=>i%2?cy+v*S:cx+v*S),m=W*.25,b=H*1.25,r=[-m,-60,W+m,-60,W+m,H*.4,W+m,H*.8,W+m,b,W*.8,b,W*.7,b,W*.6,b,W*.5,b,W*.4,b,W*.3,b,W*.2,b,-m,b,-m,H*.8,-m,H*.4,-m,-60];
@@ -136,9 +140,9 @@ const foglio=k=>{const st=W<=760,S=st?Math.min(W*.62,H*.27)/128:Math.min(W*.27,H
  $('sv').setAttribute('viewBox',`0 0 ${W} ${H}`);$('telo').setAttribute('d',`M${v[0]} ${v[1]}L${v[2]} ${v[3]}C${v.slice(4,10).join(' ')}L${v[10]} ${v[11]}C${v.slice(12,18).join(' ')}C${v.slice(18,24).join(' ')}L${v[24]} ${v[25]}C${v.slice(26,32).join(' ')}Z`);$('segno').style.opacity=ss(.86,1,k)};
 const size=()=>{W=innerWidth;H=c.parentNode.clientHeight;load(W/H<.8?'v':'o');D=set==='v'?1/Math.max(W/(720*.95),H/1280*.8):1/Math.max(W/1440,H/(810));c.width=Math.round(W*D);c.height=Math.round(H*D);dirty=true;go()};
 const pos=e=>{const r=e.getBoundingClientRect();return[cl(-r.top/(r.height-H)),r.top<H&&r.bottom>0]};
-const tick=ora=>{const mv=giro.passo(ora),[t,on]=pos(film),[u,on2]=pos(sto);const d=t-p,d2=u-q;p=calm||Math.abs(d)<.0003?t:p+d*.16;q=calm||Math.abs(d2)<.0003?u:q+d2*.16;
+let prima=0;const tick=ora=>{const dt=Math.min(50,ora-(prima||ora-16)),kk=1-Math.exp(-dt/95);prima=ora;const mv=giro.passo(ora),[t,on]=pos(film),[u,on2]=pos(sto);const d=t-p,d2=u-q;p=calm||Math.abs(d)<.0003?t:p+d*kk;q=calm||Math.abs(d2)<.0003?u:q+d2*kk;
  moto=p!==t;if(on){disegna();{const o=pg.pronta()?ss(.80,.84,p):0;$('gira').style.opacity=o;$('gira').style.visibility=o>.01?'visible':'hidden'}for(const k of cues){const o=ss(k.a,k.a+.04,p)*(1-ss(k.b-.04,k.b,p));k.e.style.opacity=o;k.e.style.visibility=o>.01?'visible':'hidden'}$('hint').style.opacity=1-ss(.01,.05,p)}
- if(on2)foglio(.09+.91*cl(q/.72));dirty=false;if(p!==t||q!==u||mv&&on)requestAnimationFrame(tick);else run=false};
+ if(on2)foglio(.09+.91*cl(q/.72));dirty=false;if(p!==t||q!==u||mv&&on)requestAnimationFrame(tick);else{run=false;prima=0}};
 const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',go,{passive:true});let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;size()}});lw=innerWidth;size()}
 </script></body></html>
