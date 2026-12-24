@@ -76,7 +76,7 @@ const testi=p=>{
 const pos=e=>{const r=e.getBoundingClientRect();return[cl(-r.top/(r.height-H)),r.top<H&&r.bottom>0]};
 const tick=ora=>{const mv=giro.passo(ora),[t,on]=pos(film),[u,o2]=pos(fine),d=t-p,e=u-q;p=calm||Math.abs(d)<.0003?t:p+d*.16;q=calm||Math.abs(e)<.0003?u:q+e*.16;if(on)disegna(p);
  if(o2){const k=ss(.08,.66,q)*100;fine.style.setProperty('--k',k+'%');$('filo').style.opacity=k>0&&k<100?1:0;$('gr').style.opacity=1-ss(.26,.36,q);$('fi').style.opacity=ss(.38,.48,q);const o=pg.pronta()?ss(.68,.73,q):0;$('gira').style.opacity=o;$('gira').style.visibility=o>.01?'visible':'hidden';
-  if(false&&gs!==set){gs=set;pg.carica(i=>`${set}/g${String(i).padStart(2,'0')}.webp`)}if(giro.tocco&&q<.7&&!giro.on&&!giro.gir){giro.v=0;giro.a=(giro.a-60*Math.round(giro.a/60))*(q!==u?.85:1);if(Math.abs(giro.a)<.5||q<.6)giro.tocco=false}
+  if(q>.3&&gs!==set){gs=set;pg.carica(i=>`${set}/g${String(i).padStart(2,'0')}.webp`)}if(giro.tocco&&q<.7&&!giro.on&&!giro.gir){giro.v=0;giro.a=(giro.a-60*Math.round(giro.a/60))*(q!==u?.85:1);if(Math.abs(giro.a)<.5||q<.6)giro.tocco=false}
   if(giro.tocco){const[n,m]=pg.vicino(((Math.round(giro.a)%60)+60)%60);if(m&&n!==gu){gu=n;gx.drawImage(m,0,0)}gc.style.display=gu>=0?'block':'none'}else gc.style.display='none'}
  if(p!==t||q!==u||mv&&o2)requestAnimationFrame(tick);else run=false};
 const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};addEventListener('scroll',go,{passive:true});let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;size()}});size();
