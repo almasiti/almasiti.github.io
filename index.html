@@ -17,7 +17,8 @@ h1,h2,h3{font-weight:600;letter-spacing:-.045em;line-height:.98;text-wrap:balanc
 nav{position:absolute;z-index:9;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px var(--lato);pointer-events:none}
 nav a{pointer-events:auto;text-decoration:none;font-weight:500;padding:10px 0}nav svg{height:20px;display:block}
 /* film */
-#film{height:620vh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#film canvas{position:absolute;inset:0;width:100%;height:100%}
+#film{height:680vh}#film .pin{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.gira{position:absolute;left:50%;transform:translateX(-50%);z-index:3;border:0;background:none;color:inherit;font:inherit;min-height:48px;padding:0 18px;cursor:pointer;white-space:nowrap;opacity:0;visibility:hidden;display:flex;align-items:center;gap:.7em}.gira svg{width:2.6em;height:1.1em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6}.presa{cursor:grab}.tiene{cursor:grabbing}.gira{bottom:4svh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#film canvas{position:absolute;inset:0;width:100%;height:100%}
 .cue{position:absolute;left:var(--lato);right:var(--lato);top:13svh;text-align:center;opacity:0;font-weight:600;font-size:clamp(40px,min(7vw,13svh),118px);letter-spacing:-.045em;line-height:1;text-wrap:balance}
 .cue.s{font-size:clamp(28px,min(3.9vw,7.4svh),62px);letter-spacing:-.035em;line-height:1.1;margin-inline:auto}
 @media(min-width:1000px) and (min-aspect-ratio:4/3){.cue.s{font-size:min(3.1vw,7svh);top:11svh;white-space:nowrap}}
@@ -65,9 +66,10 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 <main>
 <section id="film"><div class="pin"><canvas id="c" role="img" aria-label="Un telo blu con il marchio ALMA si solleva e scopre un'auto bianca, che poi gira su sé stessa"></canvas>
 <h1 class="cue" data-a="-1" data-b=".12">Siti da scoprire</h1>
-<p class="cue s" data-a=".54" data-b=".72">Sotto il telo c’è un bel lavoro. Noi lo facciamo vedere.</p>
-<p class="cue s" data-a=".84" data-b="2">Siti che scorrono come un film, per chi con le auto ci lavora.</p>
-<p class="hint" id="hint">Scorri, e il telo si alza.</p></div></section>
+<p class="cue s" data-a=".5" data-b=".66">Sotto il telo c’è un bel lavoro. Noi lo facciamo vedere.</p>
+<p class="cue s" data-a=".78" data-b="2">Siti che scorrono come un film, per chi con le auto ci lavora.</p>
+<p class="hint" id="hint">Scorri, e il telo si alza.</p>
+<button class="gira" id="gira"><svg viewBox="0 0 44 18" aria-hidden="true"><path d="M15 3.5C7 4.6 1.500 6.800 1.500 9.400c0 3.900 9 7 20.500 7s20.500-3.100 20.500-7c0-2.600-5.500-4.800-13.500-5.900M29 -.5l-1 4.200 4 2.300"/></svg>Trascina e girala</button></div></section>
 <section id="storia"><div class="pin"><div class="testo">
 <p>Da piccolo Alessandro sapeva a memoria i nomi di tutte le macchine. Poi ha studiato grafica.</p>
 <p>ALMA è nata quando le due cose si sono incontrate: ci sono officine che fanno lavori bellissimi e nessuno li vede.</p>
@@ -95,25 +97,38 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
 const N=85,ALZA=40,film=$('film'),sto=$('storia'),c=$('c'),g=c.getContext('2d',{alpha:false}),cues=[...film.querySelectorAll('.cue')].map(e=>({e,a:+e.dataset.a,b:+e.dataset.b}));
-let W,H,D,set='',im=[],last=-1,p=0,q=0,dirty=true,run=false;
-/* fotogrammi: prima a maglie larghe, poi tutti; si disegna il più vicino già arrivato */
-const load=s=>{if(s===set)return;set=s;last=-1;const my=im=Array(N).fill(null),o=[0];for(const k of[8,4,2,1])for(let i=0;i<N;i+=k)if(!o.includes(i))o.push(i);let j=0;
- const nx=()=>{if(j>=o.length||my!==im)return;const i=o[j++],m=new Image;m.src=`${s}/${String(i).padStart(3,'0')}.webp`;m.decode().then(()=>{my[i]=m;dirty=true;go()}).catch(()=>{}).then(nx)};for(let k=0;k<5;k++)nx()};
-const fot=p=>p<.42?ss(.03,.42,p)*.35*ALZA+cl((p-.03)/.39)*.65*ALZA:ALZA+(N-1-ALZA)*cl((p-.5)/.38);
-const disegna=()=>{const t=Math.round(fot(p));let n=-1;for(let d=0;d<N&&n<0;d++)n=im[t-d]?t-d:im[t+d]?t+d:-1;if(n<0||(n===last&&!dirty))return;last=n;const m=im[n],cw=c.width,ch=c.height;
- if(set==='v'){const s=Math.max(cw/(m.width*.95),ch/m.height*.8),w=m.width*s,h=m.height*s,y=ch>h?ch-h:(ch-h)*.6;if(y>0)g.drawImage(m,0,0,m.width,3,(cw-w)/2,0,w,y+2);g.drawImage(m,(cw-w)/2,y,w,h)}
- else{const s=Math.max(cw/m.width,ch/m.height),w=m.width*s,h=m.height*s;g.drawImage(m,(cw-w)/2,(ch-h)*.6,w,h)}};
+let W,H,D,moto=false,set='',last=-1,p=0,q=0,dirty=true,run=false;
+/* i fotogrammi restano compressi in memoria; si decodificano in anticipo, fuori dal filo principale, solo quelli vicini a dove si sta scorrendo */
+const pellicola=(N,pronto,anello)=>{let B=[],M=new Map,att=new Set,giro=0,ora=0,dir=1;const FISSI=12,apri=b=>self.createImageBitmap?createImageBitmap(b):new Promise((r,x)=>{const m=new Image;m.onload=()=>r(m);m.onerror=x;m.src=URL.createObjectURL(b)});
+ const via=m=>m.close&&m.close(),lon=(i,j)=>{const d=Math.abs(i-j);return anello?Math.min(d,N-d):d},decod=i=>{if(anello)i=(i+N)%N;if(!B[i]||M.has(i)||att.has(i))return;const g=giro;att.add(i);apri(B[i]).then(m=>{att.delete(i);if(g!==giro)return via(m);M.set(i,m);pronto()}).catch(()=>att.delete(i))};
+ const cura=()=>{for(const[i,m]of M)if(i%FISSI&&i!==N-1&&lon(i,ora)>12){via(m);M.delete(i)}for(let k=0;k<=8&&att.size<4;k++){decod(ora+k*dir);if(k<4)decod(ora-k*dir)}};
+ return{carica(url){giro++;for(const m of M.values())via(m);M=new Map;att=new Set;B=[];const g=giro,o=[0,N-1];for(const k of[FISSI,6,3,2,1])for(let i=0;i<N;i+=k)if(!o.includes(i))o.push(i);let j=0;const nx=()=>{if(j>=o.length||g!==giro)return;const i=o[j++];fetch(url(i)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>{if(g!==giro)return;B[i]=b;if(!(i%FISSI)||i===N-1||lon(i,ora)<8)decod(i)}).catch(()=>{}).then(nx)};for(let k=0;k<6;k++)nx()},
+ pronta:()=>M.size>4,
+ vicino(t){if(t!==ora){dir=t>ora?1:-1;ora=t}cura();for(let d=0;d<N;d++)for(const j of[t-d,t+d]){const i=anello?(j+2*N)%N:j;if(M.has(i))return[i,M.get(i)]}return[-1,null]}}};
+/* l'auto si gira col mouse o col dito: 60 viste gia' pronte, una ogni 6 gradi. In verticale il dito continua a scorrere la pagina */
+const gira=(el,bt,{attiva,inizio,sveglia})=>{const s={a:0,v:0,on:false,tocco:false,passo(t){const dt=Math.min(40,t-(s.t||t));s.t=t;if(!s.on&&s.v){s.a+=s.v*dt;s.v*=Math.pow(.9965,dt);if(Math.abs(s.v)<.0012)s.v=0}if(s.gir){const k=cl((t-(s.g0=s.g0||t))/2600);s.a=s.gir+60*k*k*(3-2*k);if(k===1){s.a=s.gir;s.gir=s.g0=0}}const m=s.on||!!s.v||!!s.gir;if(!m)s.t=0;return m}};let x=0,tx=0;
+ const via=()=>{if(!s.tocco){s.tocco=true;s.a=inizio()}if(s.gir){s.gir=s.g0=0}};
+ el.addEventListener('pointerdown',e=>{if(!attiva()||e.button||e.target.closest('a,button'))return;x=e.clientX;tx=e.timeStamp;s.pr=true;s.v=0;s.x0=x});
+ el.addEventListener('pointermove',e=>{el.classList.toggle('presa',attiva());if(!s.pr)return;if(!s.on){if(Math.abs(e.clientX-s.x0)<4)return;via();s.on=true;el.classList.add('tiene');bt.classList.add('fatto');try{el.setPointerCapture(e.pointerId)}catch{}}const d=-(e.clientX-x)/Math.min(innerWidth*.85,1100)*60,dt=Math.max(1,e.timeStamp-tx);s.a+=d;s.v=s.v*.6+d/dt*.4;x=e.clientX;tx=e.timeStamp;sveglia()});
+ const fine=e=>{if(!s.pr)return;s.pr=false;if(s.on){s.on=false;el.classList.remove('tiene');if(calm||e.timeStamp-tx>80)s.v=0;s.v=cl(s.v,-.09,.09);sveglia()}};for(const n of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,fine);
+ bt.addEventListener('click',()=>{if(s.gir)return;via();s.v=0;s.gir=s.a||1e-6;sveglia()});bt.addEventListener('keydown',e=>{const d={ArrowLeft:2,ArrowRight:-2}[e.key];if(d){e.preventDefault();via();s.v=0;s.a+=d;sveglia()}});return s};
+const pel=pellicola(N,()=>go()),load=s=>{if(s===set)return;set=s;last=-1;pel.carica(i=>`${s}/${String(i).padStart(3,'0')}.webp`);gs=''};
+/* il giro si scarica solo quando la macchina e' scoperta. bersaglio = la vista del giro che corrisponde al fotogramma del film */
+let gs='';const pg=pellicola(60,()=>go(),true),bersaglio=()=>{const k=cl((fot(p)-37)/47),e=.35*k+.65*k*k*(3-2*k);return-15.6*(1-e)},giro=gira(film.firstElementChild,$('gira'),{attiva:()=>pg.pronta()&&fot(p)>=54,inizio:bersaglio,sveglia:()=>{dirty=true;go()}});
+const fot=p=>p<.42?ss(.03,.42,p)*.35*ALZA+cl((p-.03)/.39)*.65*ALZA:ALZA+(N-1-ALZA)*cl((p-.46)/.34);
+const disegna=()=>{if(false&&gs!==set){gs=set;pg.carica(i=>`${set}/g${String(i).padStart(2,'0')}.webp`)}let[n,m]=pel.vicino(Math.round(fot(p)));if(giro.tocco){if(fot(p)<N-1&&!giro.on&&!giro.gir){const b=bersaglio(),d=giro.a-b,o=d-60*Math.round(d/60);giro.v=0;giro.a=b+o*(moto?.88:1);if(Math.abs(o)<.5)giro.tocco=false}if(giro.tocco){const[j,w]=pg.vicino(((Math.round(giro.a)%60)+60)%60);if(w){n=1000+j;m=w}}}if(!m||(n===last&&!dirty))return;last=n;const cw=c.width,ch=c.height,w=m.width,h=m.height,x=Math.round((cw-w)/2);
+ if(set==='v'){const y=Math.round(ch>h?ch-h:(ch-h)*.6);if(y>0)g.drawImage(m,0,0,w,3,x,0,w,y+2);g.drawImage(m,x,y)}else g.drawImage(m,x,Math.round((ch-h)*.6))};
 /* il foglio: stessi punti della A del logo, da "telo steso" a "telo tirato su" */
 const A=[62,0,78,0,81,40,92,76,118,100,88,100,77,88,70,72,67,54,57,77,38,93,12,100,-10,100,30,83,56,46,62,0];
 const foglio=k=>{const st=W<=760,S=st?Math.min(W*.62,H*.27)/128:Math.min(W*.27,H*.44)/128,cx=st?W*.05+10*S:W*.06+10*S,cy=st?H*.13:H*.24,to=A.map((v,i)=>i%2?cy+v*S:cx+v*S),m=W*.25,b=H*1.25,r=[-m,-60,W+m,-60,W+m,H*.4,W+m,H*.8,W+m,b,W*.8,b,W*.7,b,W*.6,b,W*.5,b,W*.4,b,W*.3,b,W*.2,b,-m,b,-m,H*.8,-m,H*.4,-m,-60];
  /* l'apice si stringe prima, i lembi lo seguono, il centro si solleva per ultimo */
  const f=[0,0,.05,.1,.14,.11,.05,.02,0,.02,.05,.11,.14,.1,.05,0],v=r.map((x,i)=>{const e=ss(f[i>>1]*.9,.72+f[i>>1]*1.3,k);return(x+(to[i]-x)*e).toFixed(1)});
  $('sv').setAttribute('viewBox',`0 0 ${W} ${H}`);$('telo').setAttribute('d',`M${v[0]} ${v[1]}L${v[2]} ${v[3]}C${v.slice(4,10).join(' ')}L${v[10]} ${v[11]}C${v.slice(12,18).join(' ')}C${v.slice(18,24).join(' ')}L${v[24]} ${v[25]}C${v.slice(26,32).join(' ')}Z`);$('segno').style.opacity=ss(.86,1,k)};
-const size=()=>{W=innerWidth;H=c.parentNode.clientHeight;D=Math.min(devicePixelRatio||1,W<760?2:1.25);c.width=W*D;c.height=H*D;g.imageSmoothingQuality='high';load(W/H<.8?'v':'o');dirty=true;go()};
+const size=()=>{W=innerWidth;H=c.parentNode.clientHeight;load(W/H<.8?'v':'o');D=set==='v'?1/Math.max(W/(720*.95),H/1280*.8):1/Math.max(W/1440,H/(810));c.width=Math.round(W*D);c.height=Math.round(H*D);dirty=true;go()};
 const pos=e=>{const r=e.getBoundingClientRect();return[cl(-r.top/(r.height-H)),r.top<H&&r.bottom>0]};
-const tick=()=>{const[t,on]=pos(film),[u,on2]=pos(sto);const d=t-p,d2=u-q;p=calm||Math.abs(d)<.0003?t:p+d*.16;q=calm||Math.abs(d2)<.0003?u:q+d2*.16;
- if(on){disegna();for(const k of cues){const o=ss(k.a,k.a+.04,p)*(1-ss(k.b-.04,k.b,p));k.e.style.opacity=o;k.e.style.visibility=o>.01?'visible':'hidden'}$('hint').style.opacity=1-ss(.01,.05,p)}
- if(on2)foglio(.09+.91*cl(q/.72));dirty=false;if(p!==t||q!==u)requestAnimationFrame(tick);else run=false};
+const tick=ora=>{const mv=giro.passo(ora),[t,on]=pos(film),[u,on2]=pos(sto);const d=t-p,d2=u-q;p=calm||Math.abs(d)<.0003?t:p+d*.16;q=calm||Math.abs(d2)<.0003?u:q+d2*.16;
+ moto=p!==t;if(on){disegna();{const o=pg.pronta()?ss(.80,.84,p):0;$('gira').style.opacity=o;$('gira').style.visibility=o>.01?'visible':'hidden'}for(const k of cues){const o=ss(k.a,k.a+.04,p)*(1-ss(k.b-.04,k.b,p));k.e.style.opacity=o;k.e.style.visibility=o>.01?'visible':'hidden'}$('hint').style.opacity=1-ss(.01,.05,p)}
+ if(on2)foglio(.09+.91*cl(q/.72));dirty=false;if(p!==t||q!==u||mv&&on)requestAnimationFrame(tick);else run=false};
 const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}};
 addEventListener('scroll',go,{passive:true});let lw=0;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;size()}});lw=innerWidth;size()}
 </script></body></html>
