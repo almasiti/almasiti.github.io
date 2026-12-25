@@ -35,7 +35,7 @@ dialog{margin:auto;max-width:min(92vw,560px);border:0;border-radius:16px;padding
 <div class="w"><header><div class="lo"><b>12</b>Uscita 12, officina</div><div id="ap">Aperta fino alle 19</div></header><div class="p" id="p"></div>
 <footer><button data-d="chiama">Chiama</button><button data-d="arrivaci">Arrivaci</button><button data-d="orari">Orari</button><button class="es" data-d="info">Sito dimostrativo</button></footer></div></main>
 <dialog id="dl"><div></div></dialog>
-<script src="../cine.js?v=4"></script>
+<script src="../cine.js?v=5"></script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),es=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 /* per ogni lavoro: vista del giro, ingrandimento, punto da guardare e dove portarlo sullo schermo */
@@ -67,11 +67,11 @@ const passo=ora=>{giro.blocca=!!da;const mv=giro.passo(ora);let anima=false;
  /* verso un lavoro: l'auto finisce di girare mentre la camera si avvicina. La foto nitida entra solo all'arrivo */
  if(da){const q=calm?1:cl((ora-(t0=t0||ora))/1150),e=es(q);giro.a=da.a+(da.b-da.a)*es(cl(q*1.25));zo=da.z+(da.w-da.z)*e;if(q<1)anima=true;else{giro.a=((da.b%N)+N)%N;da=null}}
  const[n,m]=pg.vicino(mod(giro.a));if(m&&n!==ult){ult=n;g.drawImage(m,0,0,c.width,c.height)}
- const S=staz||nitS,[f0,x0,yb]=CASA[k],y0=yb+su;let f=f0,X=x0,Y=y0;if(S){const[,s,cx,cy,tx,ty]=ST[k][S];f+=(s-f0)*zo;X+=(tx-cx*s-x0)*zo;Y+=(ty-cy*s-y0)*zo}c.style.transform=`translate(${ox+X*iw*z}px,${oy+Y*ih*z}px) scale(${f*z*iw/c.width})`;
+ const S=staz||nitS,[f0,x0,yb]=CASA[k],y0=yb+su;let f=f0,X=x0,Y=y0;if(S){const[,s,cx,cy,tx,ty]=ST[k][S];f+=(s-f0)*zo;X+=(tx-cx*s-x0)*zo;Y+=(ty-cy*s-y0)*zo}c.style.transform=`translate(${pt(ox+X*iw*z)}px,${pt(oy+Y*ih*z)}px) scale(${f*z*iw/c.width})`;
  if(staz&&!da&&zo===1&&nit===staz)vc.style.opacity=1;
  if(mv||anima)requestAnimationFrame(passo);else run=false};
 let nitS=null;const go=()=>{if(!run){run=true;requestAnimationFrame(passo)}};
-const corta=(a,b)=>{const d=((b-a)%N+N)%N;return a+(d>N/2?d-N:d)};
+const pt=v=>{const d=devicePixelRatio||1;return Math.round(v*d)/d};const corta=(a,b)=>{const d=((b-a)%N+N)%N;return a+(d>N/2?d-N:d)};
 const vai=n=>{document.body.classList.toggle('dentro',!!n);giro.v=0;giro.gir=0;vc.style.transition='none';vc.style.opacity=0;t0=0;if(n){staz=nitS=n;nit=null;da={a:giro.a,b:corta(giro.a,ST[k][n][0]),z:zo,w:1};nitida(n).then(i=>{if(staz!==n)return;vc.width=iw;vc.height=ih;vg.drawImage(i,0,0,iw,ih);nit=n;void vc.offsetWidth;vc.style.transition=calm?'none':'opacity .35s';go()},()=>{})}else{staz=null;da={a:giro.a,b:corta(giro.a,0),z:zo,w:0}}ult=-1;go()};
 const P=$('p');const casa=f=>{P.innerHTML='<h1>Cosa le serve?</h1><ul class="k">'+Object.entries(LAV).map(([n,[a,b]])=>`<li><button data-n="${n}"><span>${a}<i>${b}</i></span></button></li>`).join('')+'</ul>';if(f)P.querySelector(`[data-n=${f}]`)?.focus({preventScroll:true})};
 const G=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
@@ -81,7 +81,7 @@ const lavoro=n=>{const[a,,d]=LAV[n],O=ORE[n],m=n==='aria',gg=m?['Mercoledì','Gi
  $('bt').onclick=()=>dialogo(`<h2>Ti aspettiamo ${gg[s>3?1:0].toLowerCase()} alle ${O[s][0]}.</h2><p>${a}. Questo è un sito dimostrativo: in quello vero la prenotazione arriva all’officina.</p>`);vai(n)};
 const dl=$('dl'),dialogo=h=>{dl.firstElementChild.innerHTML=h+'<button class="bt">Chiudi</button>';dl.querySelector('.bt').onclick=()=>dl.close();dl.showModal()};dl.onclick=e=>{if(e.target===dl)dl.close()};
 P.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)lavoro(b.dataset.n)});document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>dialogo(DLG[b.dataset.d]));addEventListener('keydown',e=>{if(e.key==='Escape'&&staz&&!dl.open)$('ind').click()});
-const misura=()=>{W=innerWidth;H=sc.clientHeight;const n=W/H<=.85?'v':'o',nuovo=n!==k;k=n;[iw,ih]=n==='v'?[780,1520]:[1600,900];z=Math.max(W/iw,H/ih);ox=(W-iw*z)/2;oy=(H-ih*z)*(n==='v'?0:.5);su=n==='v'?Math.max(-.09,Math.min(0,(H-1.95*W)*.45/(ih*z))):0;if(n==='o'&&ox<0)ox=Math.max(W-iw*z,ox*1.75);
+const misura=()=>{W=sc.clientWidth;H=sc.clientHeight;const n=W/H<=.85?'v':'o',nuovo=n!==k;k=n;[iw,ih]=n==='v'?[960,1871]:[1920,1080];z=Math.max(W/iw,H/ih);{const q=1/(devicePixelRatio||1);/* quasi punto per punto: si va esatti, resta nitida */if(q/z>=.999&&q/z<1.04)z=q}ox=(W-iw*z)/2;oy=(H-ih*z)*(n==='v'?0:.5);su=n==='v'?Math.max(-.09,Math.min(0,(H-1.95*W)*.45/(ih*z))):0;if(n==='o'&&ox<0)ox=Math.max(W-iw*z,ox*1.75);
  if(nuovo){[c.width,c.height]=n==='v'?[960,1870]:[1920,1080];ult=-1;pg.carica(k);$('ap').textContent=n==='v'?'Fino alle 19':'Aperta fino alle 19';if(staz)vai(staz)}vc.style.cssText+=`;width:${iw*z}px;height:${ih*z}px;transform:translate(${ox}px,${oy}px)`;go()};
 vc.style.opacity=0;casa();misura();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw||innerWidth>900){lw=innerWidth;misura()}})}
 </script></body></html>
