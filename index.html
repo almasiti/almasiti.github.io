@@ -71,7 +71,7 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 <nav><a href="#film" aria-label="ALMA, inizio pagina"><svg viewBox="2 0 470 100" fill="#fff" aria-hidden="true"><use href="#logo"/></svg></a><a href="#contatti">Scrivici</a></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="2 0 470 100"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(12)"/><path d="M150 0H171V68Q171 81 184 81H216V100H150ZM234 100V0H255L283 54 311 0H332V100H312V42L291 82H275L254 42V100Z"/><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(354)"/></symbol></svg>
 <main>
-<section id="film"><div class="pin"><canvas id="c" role="img" aria-label="Un telo blu con il marchio ALMA si solleva e scopre un'auto bianca, che poi gira su sé stessa"></canvas>
+<section id="film"><div class="pin"><canvas id="c" role="img" aria-label="Un telo blu con il marchio ALMA si solleva e scopre un'auto rossa con i cerchi neri, che poi gira su sé stessa"></canvas>
 <h1 class="cue" data-a="-1" data-b=".12">Siti da scoprire</h1>
 <p class="cue s" data-a=".5" data-b=".66">Sotto il telo c’è un bel lavoro. Noi lo facciamo vedere.</p>
 <p class="cue s" data-a=".78" data-b="2">Siti che scorrono come un film, per chi con le auto ci lavora.</p>
@@ -102,7 +102,7 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 <footer><svg viewBox="2 0 470 100" role="img" aria-label="ALMA"><use href="#logo"/></svg>
 <p>Le auto in questa pagina sono modelli 3D, modificati da noi, e non sono lavori di clienti.</p>
 <p>“<a href="https://sketchfab.com/3d-models/4884caad75044dff9d8824b49d82ac18">6C Concept</a>” di Max Hordin, <a href="https://sketchfab.com/3d-models/45bf207099bb42118f53995f8d50ab5d">auto da corsa del 1929</a> di Paul (paul_sketch), “<a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>” di Khronos Group, “<a href="https://sketchfab.com/3d-models/2b734bf738dc405998c2074953965cc6">Roadjack Wagon</a>” di Bexxie: tutti con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>.</p></footer>
-<script src="cine.js?v=3"></script>
+<script src="cine.js?v=4"></script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
@@ -125,7 +125,7 @@ const gira=(el,bt,{attiva,inizio,sveglia})=>{const s={a:0,v:0,on:false,tocco:fal
  bt.addEventListener('click',()=>{if(s.gir)return;via();s.v=0;s.gir=s.a||1e-6;sveglia()});bt.addEventListener('keydown',e=>{const d={ArrowLeft:2,ArrowRight:-2}[e.key];if(d){e.preventDefault();via();s.v=0;s.a+=d;sveglia()}});return s};
 /* film: 337 fotogrammi video, oppure 85 immagini se il browser non sa aprire i video un fotogramma alla volta */
 const film_=(n,anello,nome,file)=>{let P=null,V=null,q='';const imm=()=>{V=null;P=pellicola(n,()=>go(),anello);P.carica(i=>`${q}/${file(i)}.webp`)};
- return{carica(s){q=s;last=-1;if(P)return P.carica(i=>`${q}/${file(i)}.webp`);V=V||cine(anello?n*4:(n-1)*4+1,.25,{pronto:()=>go(),anello});V.carica({video:`${s}/${nome}`,senza:imm,ferme:anello?{}:{0:`${s}/${file(0)}.webp`,[(n-1)*4]:`${s}/${file(n-1)}.webp`}})},pronta:()=>(P||V)?.pronta()||false,vicino:t=>P?P.vicino(Math.round(t)%n):V?V.vicino(t):[-1,null]}};
+ return{carica(s){q=s;last=-1;if(P)return P.carica(i=>`${q}/${file(i)}.webp`);V=V||cine(anello?n*4:(n-1)*4+1,.25,{pronto:()=>go(),anello});V.carica({stretto:s==='v',video:`${s}/${nome}`,senza:imm,ferme:anello?{}:{0:`${s}/${file(0)}.webp`,[(n-1)*4]:`${s}/${file(n-1)}.webp`}})},pronta:()=>(P||V)?.pronta()||false,vicino:t=>P?P.vicino(Math.round(t)%n):V?V.vicino(t):[-1,null]}};
 const pel=film_(N,false,'film',i=>String(i).padStart(3,'0')),load=s=>{if(s===set)return;set=s;pel.carica(s);gs=''};
 /* il giro si scarica solo quando la macchina e' scoperta. bersaglio = la vista del giro che corrisponde al fotogramma del film */
 let gs='';const pg=film_(60,true,'giro',i=>'g'+String(i).padStart(2,'0')),bersaglio=()=>{const k=cl((fot(p)-37)/47),e=.35*k+.65*k*k*(3-2*k);return-15.6*(1-e)},giro=gira(film.firstElementChild,$('gira'),{attiva:()=>pg.pronta()&&fot(p)>=54,inizio:bersaglio,sveglia:()=>{dirty=true;go()}});

@@ -2,8 +2,9 @@
    e si disegna direttamente dalla scheda video, senza tenerne altri in memoria. Se il computer non ce la fa si passa alla versione leggera;
    se il browser non sa aprire i video un fotogramma alla volta la pagina usa le immagini singole. */
 {const G=8,CODEC=[['h264','avc1.640028'],['vp9','vp09.00.40.08']],nav=navigator;
-let scelto;const codec=()=>scelto||=(async()=>{if(!self.VideoDecoder)return null;
- for(const acc of['prefer-hardware','no-preference'])for(const[n,c]of CODEC){const cfg={codec:c,codedWidth:1920,codedHeight:1080,hardwareAcceleration:acc,optimizeForLatency:true};try{if((await VideoDecoder.isConfigSupported(cfg)).supported)return[n,cfg]}catch{}}return null})();
+/* 'stretto': su telefono si preferisce il vp9 (pesa la meta') se lo apre la scheda video */
+const scelti={},codec=st=>scelti[st]||=(async()=>{if(!self.VideoDecoder)return null;
+ for(const acc of['prefer-hardware','no-preference'])for(const[n,c]of st&&acc==='prefer-hardware'?[CODEC[1],CODEC[0]]:CODEC){const cfg={codec:c,codedWidth:1920,codedHeight:1080,hardwareAcceleration:acc,optimizeForLatency:true};try{if((await VideoDecoder.isConfigSupported(cfg)).supported)return[n,cfg]}catch{}}return null})();
 let lento=(nav.deviceMemory||8)<=2||(nav.hardwareConcurrency||4)<=2||!!nav.connection?.saveData;
 /* cine(quanti fotogrammi, passo tra i fotogrammi in unita' della pagina, {pronto, anello}) */
 self.cine=(N,passo,{pronto,anello})=>{let url,dec,F=null,B=null,gen=0,ora=0,fatto=-1,chiesti=new Map,vista=null,vn=-1,ritardi=[],errori=0,rotto=false,leggero=lento,cfg,sp=0,ferme={};
@@ -18,7 +19,7 @@ self.cine=(N,passo,{pronto,anello})=>{let url,dec,F=null,B=null,gen=0,ora=0,fatt
   let a=ora-ora%G;if(fatto>=a&&fatto<ora)a=fatto+1;for(let i=a;i<=ora;i++)dec.decode(new EncodedVideoChunk({type:i%G?'delta':'key',timestamp:i,data:B.d.subarray(F[i],F[i+1])}));fatto=ora;chiesti.set(ora,performance.now());
   /* qualche decodificatore trattiene l'ultimo fotogramma: se non arriva, lo si fa uscire */
   clearTimeout(sp);const g=gen;sp=setTimeout(()=>{if(g===gen&&dec&&chiesti.size){fatto=-1;dec.flush().then(()=>{if(g===gen)cura()},()=>{})}},140)};
- const carica=async()=>{const g=++gen;chiudi();F=null;B=null;ritardi=[];const x=await codec();if(g!==gen)return;if(!x)return fallito();cfg=x[1];
+ const carica=async()=>{const g=++gen;chiudi();F=null;B=null;ritardi=[];const x=await codec(!!url.stretto);if(g!==gen)return;if(!x)return fallito();cfg=x[1];
   if(leggero&&url.ferme)for(const[i,u]of Object.entries(url.ferme)){const m=new Image;m.src=u;m.decode().then(()=>{if(g===gen){ferme[i]=m;pronto()}},()=>{})}
   try{const r=await fetch(`${url.video}${leggero?'-s':''}.${x[0]}.bin`);if(!r.ok)throw 0;if(g!==gen)return;const R=r.body.getReader();B={d:new Uint8Array(+r.headers.get('content-length')||1<<21),n:0};nuovo();
    for(;;){const{done,value}=await R.read();if(g!==gen){R.cancel();return}if(done)break;if(B.n+value.length>B.d.length){const y=new Uint8Array(Math.max(B.d.length*2,B.n+value.length));y.set(B.d.subarray(0,B.n));B.d=y}B.d.set(value,B.n);B.n+=value.length;
