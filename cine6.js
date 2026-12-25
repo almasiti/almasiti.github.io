@@ -11,14 +11,14 @@ let lento=(nav.deviceMemory||8)<=2||(nav.hardwareConcurrency||4)<=2||!!nav.conne
 self.cine=(N,passo,{pronto,anello})=>{let G=8,riserva=new Map,url,dec,F=null,B=null,gen=0,ora=0,fatto=-1,chiesti=new Map,vista=null,vn=-1,ritardi=[],errori=0,rotto=false,leggero=lento,cfg,sp=0,ferme={};
  const vuota=()=>{for(const f of riserva.values())f.close();riserva.clear()};const chiudi=()=>{vuota();clearTimeout(sp);chiesti.clear();fatto=-1;try{dec&&dec.state!=='closed'&&dec.close()}catch{}dec=null};
  const fallito=()=>{if(rotto)return;rotto=true;gen++;chiudi();vista?.close();vista=null;vn=-1;url.senza()};
- const nuovo=()=>{const g=gen,d=dec=new VideoDecoder({output:f=>{const i=f.timestamp,t=chiesti.get(i);if(g!==gen||d!==dec)return f.close();if(t===undefined){if(G===4&&i<ora&&Math.abs(i-ora)<4&&!riserva.has(i)){for(const[k,x]of riserva)if(riserva.size>2||Math.abs(k-ora)>3){x.close();riserva.delete(k)}riserva.set(i,f)}else f.close();return}chiesti.delete(i);
+ const nuovo=()=>{const g=gen,d=dec=new VideoDecoder({output:f=>{const i=f.timestamp,t=chiesti.get(i);if(g!==gen||d!==dec)return f.close();if(t===undefined){if(self.CF?.ris&&G===4&&i<ora&&Math.abs(i-ora)<4&&!riserva.has(i)){for(const[k,x]of riserva)if(riserva.size>2||Math.abs(k-ora)>3){x.close();riserva.delete(k)}riserva.set(i,f)}else f.close();return}chiesti.delete(i);
    /* quelli superati da uno piu' recente non servono */
    for(const k of chiesti.keys()){if(chiesti.get(k)<t)chiesti.delete(k)}vista?.close();vista=f;vn=i;ritardo(performance.now()-t);pronto()},
   error:()=>{if(g!==gen||d!==dec)return;if(++errori>4)return fallito();dec=null;chiudi();setTimeout(()=>{if(g===gen){nuovo();cura()}},60)}});dec.configure(cfg)};
  const ritardo=t=>{if(t>700||document.hidden)return;ritardi.push(t);if(ritardi.length<24)return;const o=ritardi.sort((a,b)=>a-b)[15];ritardi=[];if(o>90&&!leggero){leggero=lento=true;carica()}};
  const cura=()=>{const h=riserva.get(ora);if(h){riserva.delete(ora);vista?.close();vista=h;vn=ora;fatto=-1;chiesti.clear();clearTimeout(sp);return}if(!dec||dec.state!=='configured'||!F||ora===vn&&!chiesti.size||fatto===ora||dec.decodeQueueSize>6||chiesti.size>3||F[ora+1]>B.n)return;
   /* se il computer resta indietro mentre si scorre in fretta si aprono solo i fotogrammi interi: un'apertura invece di otto, e il movimento non si ferma. Da fermi arriva quello esatto */
-  let m=ora;if(chiesti.size&&Math.abs(ora-vn)>G/2&&performance.now()-chiesti.values().next().value>26){m=Math.min(N-1-(N-1)%G,Math.round(ora/G)*G);if(m===fatto||F[m+1]>B.n)return}
+  let m=ora;if(self.CF?.snap!==0&&chiesti.size&&Math.abs(ora-vn)>(self.CF?.d??3)&&performance.now()-chiesti.values().next().value>(self.CF?.ms??26)){m=Math.min(N-1-(N-1)%G,Math.round(ora/G)*G);if(m===fatto||F[m+1]>B.n)return}
   let a=m-m%G;if(fatto>=a&&fatto<m)a=fatto+1;for(let i=a;i<=m;i++)dec.decode(new EncodedVideoChunk({type:i%G?'delta':'key',timestamp:i,data:B.d.subarray(F[i],F[i+1])}));fatto=m;chiesti.set(m,performance.now());
   /* qualche decodificatore trattiene l'ultimo fotogramma: se non arriva, lo si fa uscire */
   clearTimeout(sp);const g=gen;sp=setTimeout(()=>{if(g===gen&&dec&&chiesti.size){fatto=-1;dec.flush().then(()=>{if(g===gen)cura()},()=>{})}},140)};
