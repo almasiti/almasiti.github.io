@@ -165,7 +165,7 @@ html:not(.js) :is(#film,#storia){height:100vh;height:100svh}html:not(.js) :is(.c
 <footer><svg viewBox="2 0 470 100" role="img" aria-label="ALMA"><use href="#logo"/></svg>
 <p>Le auto in questa pagina sono modelli 3D, modificati da noi, e non sono lavori di clienti.</p>
 <p><a href="https://sketchfab.com/3d-models/ea817f030b5f4538bb16008586e6a99c">auto verde</a> di Carlos.Maciel e <a href="https://sketchfab.com/3d-models/45bf207099bb42118f53995f8d50ab5d">auto da corsa del 1929</a> di Paul (paul_sketch): tutti e due con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>.</p><p><a href="privacy/">Privacy</a></p></footer>
-<script src="cine.js?v=5"></script>
+<script src="cine.js?v=6"></script>
 <script>if(typeof cine!="function")document.documentElement.className=""</script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -189,7 +189,7 @@ const gira=(el,bt,{attiva,inizio,sveglia})=>{const s={a:0,v:0,on:false,tocco:fal
  bt.addEventListener('click',()=>{if(s.gir)return;via();s.v=0;s.gir=s.a||1e-6;sveglia()});bt.addEventListener('keydown',e=>{const d={ArrowLeft:2,ArrowRight:-2}[e.key];if(d){e.preventDefault();via();s.v=0;s.a+=d;sveglia()}});return s};
 /* film: 337 fotogrammi video, oppure 85 immagini se il browser non sa aprire i video un fotogramma alla volta */
 const film_=(n,anello,nome,file)=>{let P=null,V=null,q='';const imm=()=>{V=null;P=pellicola(n,()=>go(),anello);P.carica(i=>`${q}/${file(i)}.webp`)};
- return{carica(s){q=s;last=-1;if(P)return P.carica(i=>`${q}/${file(i)}.webp`);V=V||cine(anello?n*4:(n-1)*4+1,.25,{pronto:()=>go(),anello});V.carica({stretto:s==='v',video:`${s}/${nome}`,senza:imm,ferme:anello?{}:{0:`${s}/${file(0)}.webp`,[(n-1)*4]:`${s}/${file(n-1)}.webp`}})},pronta:()=>(P||V)?.pronta()||false,vicino:t=>P?P.vicino(Math.round(t)%n):V?V.vicino(t):[-1,null]}};
+ return{carica(s){q=s;last=-1;if(P)return P.carica(i=>`${q}/${file(i)}.webp`);V=V||cine(anello?n*4:(n-1)*4+1,.25,{pronto:()=>go(),anello});V.carica({stretto:s==='v',video:`${s}/${nome}${s==='o'?4:''}`,g:s==='o'?4:8,senza:imm,ferme:anello?{}:{0:`${s}/${file(0)}.webp`,[(n-1)*4]:`${s}/${file(n-1)}.webp`}})},pronta:()=>(P||V)?.pronta()||false,vicino:t=>P?P.vicino(Math.round(t)%n):V?V.vicino(t):[-1,null]}};
 const pel=film_(N,false,'film',i=>String(i).padStart(3,'0')),load=s=>{if(s===set)return;set=s;pel.carica(s);gs=''};
 /* il giro si scarica solo quando la macchina e' scoperta. bersaglio = la vista del giro che corrisponde al fotogramma del film */
 let gs='';const pg=film_(60,true,'giro',i=>'g'+String(i).padStart(2,'0')),bersaglio=()=>{const k=cl((fot(p)-37)/47),e=.35*k+.65*k*k*(3-2*k);return-15.6*(1-e)},giro=gira(film.firstElementChild,$('gira'),{attiva:()=>pg.pronta()&&fot(p)>=54,inizio:bersaglio,sveglia:()=>{dirty=true;go()}});
