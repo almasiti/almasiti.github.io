@@ -5,6 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="ALMA, siti da scoprire"><meta property="og:description" content="Siti che scorrono come un film, per chi lavora con le auto."><meta property="og:url" content="https://almasiti.github.io/"><meta property="og:image" content="https://almasiti.github.io/anteprima.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0033a0"><link rel="icon" href="favicon.svg">
 <link rel="preload" href="f/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.className="js"</script>
 <style>
 @font-face{font-family:"Familjen Grotesk";src:url(f/familjen-grotesk.woff2);font-weight:400 700;font-display:swap}
 @font-face{font-family:Unica;src:url(f/unica.woff2);font-weight:100 900;font-stretch:50% 150%;font-display:swap}
@@ -21,7 +22,7 @@ nav a{pointer-events:auto;text-decoration:none;font-weight:500;padding:10px 0}na
 /* film */
 #film{height:680vh}#film .pin{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 .gira{position:absolute;left:50%;transform:translateX(-50%);z-index:3;border:0;background:none;color:inherit;font:inherit;min-height:48px;padding:0 18px;cursor:pointer;white-space:nowrap;opacity:0;visibility:hidden;display:flex;align-items:center;gap:.7em}.gira svg{width:2.6em;height:1.1em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6}.presa{cursor:grab}.tiene{cursor:grabbing}.gira{bottom:4svh}.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#film canvas{position:absolute;inset:0;width:100%;height:100%}
-.cue{position:absolute;left:var(--lato);right:var(--lato);top:13svh;text-align:center;opacity:0;font-weight:600;font-size:clamp(40px,min(7vw,13svh),118px);letter-spacing:-.045em;line-height:1;text-wrap:balance}
+.cue{position:absolute;left:var(--lato);right:var(--lato);top:13svh;text-align:center;font-weight:600;font-size:clamp(40px,min(7vw,13svh),118px);letter-spacing:-.045em;line-height:1;text-wrap:balance}
 .cue.s{font-size:clamp(28px,min(3.9vw,7.4svh),62px);letter-spacing:-.035em;line-height:1.1;margin-inline:auto}
 @media(min-width:1000px) and (min-aspect-ratio:4/3){.cue.s{font-size:min(3.1vw,7svh);top:11svh;white-space:nowrap}}
 .hint{position:absolute;left:0;right:0;bottom:max(26px,5svh);text-align:center;font-weight:500}
@@ -103,12 +104,18 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 #passi{background:#fff;color:#000;padding:18vh var(--lato) 17vh}#passi ol{list-style:none;padding:0;margin-top:11vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5vw}
 #passi svg{display:block;width:min(100%,250px);height:auto;fill:var(--blu);overflow:visible}#passi h3{font-size:clamp(30px,3.1vw,52px);margin:42px 0 18px}#passi li p{font-size:clamp(19px,1.45vw,23px);line-height:1.4;max-width:21em}
 @media(max-width:760px){#passi ol{grid-template-columns:1fr;gap:72px}#passi svg{width:150px}#passi h3{margin:26px 0 12px}}
+nav span{display:flex;gap:clamp(20px,2.4vw,40px)}.salta a{text-underline-offset:5px;white-space:nowrap}#vetrina header .salta{margin-top:20px}.qui{display:block;height:0}
+#passi .io{max-width:26em;margin-top:30px;font-size:clamp(21px,1.9vw,29px);line-height:1.35}
+.su{background:#fff;color:var(--blu);margin-top:9vh}.su:hover{background:#dfe8ff}@media(max-width:400px){.su{padding:0 24px;font-size:19px}}
+.js .cue{opacity:0}#film .pin{background:var(--blu) url(o/000.webp) 50% 60%/cover}#film:not(.ok) canvas{visibility:hidden}@media(min-width:761px){.cue small{max-width:none}}
+html:not(.js) :is(#film,#storia){height:100vh;height:100svh}html:not(.js) :is(.cue.s,.hint,.gira,#storia svg,.segno,#trasf,#passi svg){display:none}
+@media(max-aspect-ratio:4/5){#film .pin{background:#00154d url(v/000.webp) 50% 100%/max(105.3vw,45svh) auto no-repeat}}
 </style></head><body>
-<nav><a href="#film" aria-label="ALMA, inizio pagina"><svg viewBox="2 0 470 100" fill="#fff" aria-hidden="true"><use href="#logo"/></svg></a><a href="#contatti">Scrivici</a></nav>
+<nav><a href="#film" aria-label="ALMA, inizio pagina"><svg viewBox="2 0 470 100" fill="#fff" aria-hidden="true"><use href="#logo"/></svg></a><span><a href="#vetrina">Prova i siti</a><a href="#contatti">Scrivici</a></span></nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="2 0 470 100"><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(12)"/><path d="M150 0H171V68Q171 81 184 81H216V100H150ZM234 100V0H255L283 54 311 0H332V100H312V42L291 82H275L254 42V100Z"/><path d="M62 0H78C81 40 92 76 118 100H88C77 88 70 72 67 54C57 77 38 93 12 100H-10C30 83 56 46 62 0Z" transform="translate(354)"/></symbol></svg>
 <main>
 <section id="film"><div class="pin"><canvas id="c" role="img" aria-label="Un telo blu con il marchio ALMA si solleva e scopre un'auto rossa con i cerchi neri, che poi gira su sé stessa"></canvas>
-<h1 class="cue" data-a="-1" data-b=".12">Siti da scoprire<small>Facciamo siti per officine, carrozzerie, detailing e restauro.</small></h1>
+<h1 class="cue" data-a="-1" data-b=".12">Siti da scoprire<small>Siti per chi lavora con le auto. Le richieste ti arrivano su WhatsApp.</small></h1>
 <p class="cue s" data-a=".5" data-b=".66">Sotto il telo c’è un bel lavoro. Noi lo facciamo vedere.</p>
 <p class="cue s" data-a=".78" data-b="2">Siti che scorrono come un film, per chi con le auto ci lavora.</p>
 <p class="hint" id="hint">Scorri, e il telo si alza.</p>
@@ -118,12 +125,12 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 <p>Noi alziamo il telo.</p></div>
 <svg id="sv" aria-hidden="true"><path id="telo"/></svg>
 <p class="segno" id="segno">Le due A del nostro logo sono proprio quel telo, tirato su da un punto.</p></div></section>
-<section id="vetrina"><header><h2>Cinque siti, cinque caratteri.</h2><p>Sono cinque siti di esempio, completi e da provare. Aprine uno e giocaci. Gli studi sono inventati: il tuo avrà le tue auto e i tuoi lavori.</p></header>
-<a class="sito nera" href="https://almasiti.github.io/controluce/"><img src="p/nera.webp?3" alt="Auto nera al buio, disegnata da una lama di luce" loading="lazy" decoding="async" width="1600" height="900"><h3>Alma Nera</h3><div class="info"><p>Buio, silenzio e una lama di luce. Per chi lucida e protegge.</p><span class="apri">Apri Alma Nera</span></div></a>
-<a class="sito unica" href="unica/index.html"><img src="p/unica.webp?4" alt="Auto rivestita per metà di pellicola rosa e per metà gialla, su fondo arancione" loading="lazy" decoding="async" width="1600" height="900"><h3>Alma Unica</h3><img class="tetto" src="p/unica-tetto.webp?4" alt="" loading="lazy" decoding="async" width="1600" height="900"><div class="info"><p>Tocchi un colore e cambia tutto. Per chi riveste.</p><span class="apri">Apri Alma Unica</span></div></a>
-<a class="sito prima" href="prima/index.html"><img src="p/prima.webp" alt="Auto da corsa degli anni Venti in metallo nudo su fondo bianco" loading="lazy" decoding="async" width="1600" height="900"><h3>Alma Prima</h3><div class="info"><p>Metallo nudo, smontato fino all’ultima vite. Per chi restaura.</p><span class="apri">Apri Alma Prima</span></div></a>
-<a class="sito diretta" href="diretta/index.html"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="p/diretta-t.webp?3"><img src="p/diretta.webp?3" alt="Berlina sportiva bianca a due porte su fondo verde" loading="lazy" decoding="async" width="1600" height="900"></picture><h3>Alma Diretta</h3><div class="info"><p>Una schermata sola: tocchi il lavoro, prenoti l’ora. Per chi ripara.</p><span class="apri">Apri Alma Diretta</span></div></a>
-<a class="sito viva" href="viva/index.html"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="p/viva-t.webp?2"><img src="p/viva.webp?2" alt="Fuoristrada giallo disegnato come un cartone, con gli occhi al posto dei fari, davanti a un autolavaggio" loading="lazy" decoding="async" width="1600" height="900"></picture><h3>Alma Viva</h3><div class="info"><p>Un cartone da toccare: prendi la spugna e lavala. Per chi lava.</p><span class="apri">Apri Alma Viva</span></div></a>
+<section id="vetrina"><header><h2>Cinque siti, cinque caratteri.</h2><p>Sono cinque siti di esempio, completi e da provare. Aprine uno e giocaci. Gli studi sono inventati: il tuo avrà le tue auto e i tuoi lavori.</p><p class="salta">Vai a quello più vicino a te: <a href="#nera">lucido e proteggo</a>, <a href="#unica">rivesto</a>, <a href="#prima">restauro</a>, <a href="#diretta">riparo</a>, <a href="#viva">lavo</a>.</p></header>
+<i class="qui" id="nera"></i><a class="sito nera" href="https://almasiti.github.io/controluce/"><img src="p/nera.webp?3" alt="Auto nera al buio, disegnata da una lama di luce" loading="lazy" decoding="async" width="1600" height="900"><h3>Alma Nera</h3><div class="info"><p>Buio, silenzio e una lama di luce. Per chi lucida e protegge.</p><span class="apri">Apri Alma Nera</span></div></a>
+<i class="qui" id="unica"></i><a class="sito unica" href="unica/index.html"><img src="p/unica.webp?4" alt="Auto rivestita per metà di pellicola rosa e per metà gialla, su fondo arancione" loading="lazy" decoding="async" width="1600" height="900"><h3>Alma Unica</h3><img class="tetto" src="p/unica-tetto.webp?4" alt="" loading="lazy" decoding="async" width="1600" height="900"><div class="info"><p>Tocchi un colore e cambia tutto. Per chi riveste.</p><span class="apri">Apri Alma Unica</span></div></a>
+<i class="qui" id="prima"></i><a class="sito prima" href="prima/index.html"><img src="p/prima.webp" alt="Auto da corsa degli anni Venti in metallo nudo su fondo bianco" loading="lazy" decoding="async" width="1600" height="900"><h3>Alma Prima</h3><div class="info"><p>Metallo nudo, smontato fino all’ultima vite. Per chi restaura.</p><span class="apri">Apri Alma Prima</span></div></a>
+<i class="qui" id="diretta"></i><a class="sito diretta" href="diretta/index.html"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="p/diretta-t.webp?3"><img src="p/diretta.webp?3" alt="Berlina sportiva bianca a due porte su fondo verde" loading="lazy" decoding="async" width="1600" height="900"></picture><h3>Alma Diretta</h3><div class="info"><p>Una schermata sola: tocchi il lavoro, prenoti l’ora. Per chi ripara.</p><span class="apri">Apri Alma Diretta</span></div></a>
+<i class="qui" id="viva"></i><a class="sito viva" href="viva/index.html"><picture><source media="(max-width:760px),(max-aspect-ratio:1/1)" srcset="p/viva-t.webp?2"><img src="p/viva.webp?2" alt="Fuoristrada giallo disegnato come un cartone, con gli occhi al posto dei fari, davanti a un autolavaggio" loading="lazy" decoding="async" width="1600" height="900"></picture><h3>Alma Viva</h3><div class="info"><p>Un cartone da toccare: prendi la spugna e lavala. Per chi lava.</p><span class="apri">Apri Alma Viva</span></div></a>
 </section>
 <section id="cambio"><header><h2>Il tuo sito, prima e dopo.</h2><p>Un esempio con un’officina inventata. Qui sotto c’è il suo vecchio sito: scorri, e diventa quello che faremmo noi. Stessa officina, stessa foto, stessi lavori.</p></header>
 <div id="trasf"><div class="pin" role="img" aria-label="Il sito vecchio di un'officina inventata, pieno di pulsanti e scritte, si smonta e diventa una pagina sola con la stessa foto grande, i lavori, gli orari e il pulsante per chiamare">
@@ -142,23 +149,24 @@ footer{background:#fff;color:#4a4a50;font-size:14px;padding:52px var(--lato) 34p
 <p id="tel">Dal telefono si vede così.</p>
 <div id="mini" aria-hidden="true"><img src="p/bullone-sito.webp" alt="" loading="lazy" decoding="async"><span>Com’era</span></div>
 <div class="quale" aria-hidden="true"><p><b>Prima</b><span>Il vecchio sito dell’officina</span></p><p><b>Dopo</b><span>La stessa officina, con un sito fatto da noi</span></p><i></i></div></div></div></section>
-<section id="passi"><h2>Come funziona.</h2><ol>
-<li><svg viewBox="-12 -2 132 104" aria-hidden="true"><path data-k="0"/></svg><h3>1. Ci scrivi.</h3><p>Su WhatsApp, con tre foto di un’auto che hai finito e due parole su cosa fai. Ti rispondiamo con un preventivo.</p></li>
+<section id="passi"><h2>Come funziona.</h2><p class="io">Sono Alessandro e seguo io il tuo progetto, dalla prima bozza a quando va online. Lavoriamo a distanza, con le correzioni sempre per iscritto.</p><ol>
+<li><svg viewBox="-12 -2 132 104" aria-hidden="true"><path data-k="0"/></svg><h3>1. Ci scrivi.</h3><p>Su WhatsApp, due parole su cosa fai e cosa ti serve. Se hai già delle foto mandale, altrimenti ci pensiamo dopo.</p></li>
 <li><svg viewBox="-12 -2 132 104" aria-hidden="true"><path data-k=".5"/></svg><h3>2. Ti mostriamo la bozza.</h3><p>La apri dal telefono e la provi come se fosse già online. Due giri di correzioni sono compresi.</p></li>
 <li><svg viewBox="-12 -2 132 104" aria-hidden="true"><path data-k="1"/></svg><h3>3. Vai online.</h3><p>Quando la pagina ti convince la pubblichiamo noi. Poi la teniamo accesa e la seguiamo.</p></li></ol></section>
 <section id="offerta"><h2>Chiedi un preventivo.</h2><dl>
 <div><dt>La tua pagina</dt><dd>Disegnata per te, con le foto dei tuoi lavori e due giri di correzioni.</dd></div>
 <div><dt>Ogni anno</dt><dd>La teniamo online e la seguiamo, con due piccole modifiche comprese.</dd></div>
-<div><dt>La scena 3D</dt><dd>Se la vuoi, fatta su misura: il tuo telo, il tuo marchio, un’auto che gira.</dd></div></dl></section>
-<section id="scrivi"><h2>Fai vedere i tuoi lavori.</h2><p>Mandaci tre foto di un’auto che hai finito e dicci cosa fai: ti rispondiamo con un preventivo. Lavoriamo a distanza, in tutta Italia.</p></section>
+<div><dt>La scena 3D</dt><dd>Se la vuoi, fatta su misura: il tuo telo, il tuo marchio, un’auto che gira.</dd></div></dl><a class="go su" href="https://wa.me/393663142858?text=Ciao%20Alessandro%2C%20ho%20visto%20il%20sito%20di%20ALMA.%20Mi%20occupo%20di%20...%20e%20vorrei%20un%20preventivo.">Chiedi un preventivo su WhatsApp</a></section>
+<section id="scrivi"><h2>Fai vedere i tuoi lavori.</h2><p>Dicci cosa fai e cosa vorresti: le foto possono aspettare. Ti rispondiamo con un preventivo. Lavoriamo a distanza, in tutta Italia.</p></section>
 <section id="contatti" aria-label="Contatti"><svg class="orlo" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 201V170C120 160 205 108 246 0H282C318 112 430 172 1000 184V201Z"/></svg>
-<a class="wa" href="https://wa.me/393663142858?text=Ciao%20Alessandro%2C%20ho%20visto%20il%20sito%20di%20ALMA.%20Ti%20mando%20tre%20foto%20di%20un%20mio%20lavoro%3A%20vorrei%20un%20preventivo."><span class="chi">Alessandro</span><span class="num">366 314 2858</span><span class="az">Scrivimi su WhatsApp</span></a>
+<a class="wa" href="https://wa.me/393663142858?text=Ciao%20Alessandro%2C%20ho%20visto%20il%20sito%20di%20ALMA.%20Mi%20occupo%20di%20...%20e%20vorrei%20un%20preventivo."><span class="chi">Alessandro</span><span class="num">366 314 2858</span><span class="az">Scrivimi su WhatsApp</span></a>
 <a class="ig" href="https://www.instagram.com/alma.webauto/"><span>Instagram</span><span>@alma.webauto</span></a></section>
 </main>
 <footer><svg viewBox="2 0 470 100" role="img" aria-label="ALMA"><use href="#logo"/></svg>
 <p>Le auto in questa pagina sono modelli 3D, modificati da noi, e non sono lavori di clienti.</p>
 <p><a href="https://sketchfab.com/3d-models/ea817f030b5f4538bb16008586e6a99c">auto verde</a> di Carlos.Maciel e <a href="https://sketchfab.com/3d-models/45bf207099bb42118f53995f8d50ab5d">auto da corsa del 1929</a> di Paul (paul_sketch): tutti e due con licenza <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>.</p><p><a href="privacy/">Privacy</a></p></footer>
 <script src="cine.js?v=5"></script>
+<script>if(typeof cine!="function")document.documentElement.className=""</script>
 <script>
 {const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)};
@@ -186,7 +194,7 @@ const pel=film_(N,false,'film',i=>String(i).padStart(3,'0')),load=s=>{if(s===set
 /* il giro si scarica solo quando la macchina e' scoperta. bersaglio = la vista del giro che corrisponde al fotogramma del film */
 let gs='';const pg=film_(60,true,'giro',i=>'g'+String(i).padStart(2,'0')),bersaglio=()=>{const k=cl((fot(p)-37)/47),e=.35*k+.65*k*k*(3-2*k);return-15.6*(1-e)},giro=gira(film.firstElementChild,$('gira'),{attiva:()=>pg.pronta()&&fot(p)>=54,inizio:bersaglio,sveglia:()=>{dirty=true;go()}});
 const fot=p=>p<.42?ss(.03,.42,p)*.35*ALZA+cl((p-.03)/.39)*.65*ALZA:ALZA+(N-1-ALZA)*cl((p-.46)/.34);
-const disegna=()=>{if(p>.55&&gs!==set){gs=set;pg.carica(set)}let[n,m]=pel.vicino(fot(p));if(giro.tocco){if(fot(p)<N-1&&!giro.on&&!giro.gir){const b=bersaglio(),d=giro.a-b,o=d-60*Math.round(d/60);giro.v=0;giro.a=b+o*(moto?.88:1);if(Math.abs(o)<.5)giro.tocco=false}if(giro.tocco){const[j,w]=pg.vicino(((giro.a%60)+60)%60);if(w){n=9000+j;m=w}}}if(!m||(n===last&&!dirty))return;last=n;const cw=c.width/Q,ch=c.height/Q,iw=m.displayWidth||m.width,ih=m.displayHeight||m.height,w=set==='v'?720:1440,h=set==='v'?1280:810,x=Math.round((cw-w)/2*Q)/Q;
+const disegna=()=>{if(p>.55&&gs!==set){gs=set;pg.carica(set)}let[n,m]=pel.vicino(fot(p));if(giro.tocco){if(fot(p)<N-1&&!giro.on&&!giro.gir){const b=bersaglio(),d=giro.a-b,o=d-60*Math.round(d/60);giro.v=0;giro.a=b+o*(moto?.88:1);if(Math.abs(o)<.5)giro.tocco=false}if(giro.tocco){const[j,w]=pg.vicino(((giro.a%60)+60)%60);if(w){n=9000+j;m=w}}}if(!m||(n===last&&!dirty))return;last=n;film.classList.add("ok");const cw=c.width/Q,ch=c.height/Q,iw=m.displayWidth||m.width,ih=m.displayHeight||m.height,w=set==='v'?720:1440,h=set==='v'?1280:810,x=Math.round((cw-w)/2*Q)/Q;
  if(set==='v'){const y=Math.round((ch>h?ch-h:(ch-h)*.6)*Q)/Q;if(y>0)g.drawImage(m,0,0,iw,3,x,0,w,y+2);g.drawImage(m,x,y,w,h)}else g.drawImage(m,x,Math.round((ch-h)*.6*Q)/Q,w,h)};
 /* il foglio: stessi punti della A del logo, da "telo steso" a "telo tirato su" */
 const A=[62,0,78,0,81,40,92,76,118,100,88,100,77,88,70,72,67,54,57,77,38,93,12,100,-10,100,30,83,56,46,62,0];
